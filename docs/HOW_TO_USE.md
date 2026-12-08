@@ -16,7 +16,7 @@ Overview stays open by default. Every other section, including Issues and Fix Pl
 ## Prerequisites
 
 - VS Code 1.93+
-- .NET 8 on the machine
+- A current .NET 10 runtime on the machine, except for the self-contained Windows ARM64 package
 - a local PBIP project or `.Report` folder
 
 ## Run The Analyzer

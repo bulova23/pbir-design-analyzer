@@ -225,12 +225,12 @@ export function describeBackendStartupFailure(
 
     if (dotnetMissing) {
       const windowsArmHint = diagnostics.selectedTarget === 'win32-arm64'
-        ? 'Install the .NET 8 Windows ARM64 runtime or use a validated self-contained Windows ARM64 package.'
-        : 'Install the matching .NET 8 runtime for this platform.';
+        ? 'Install the .NET 10 Windows ARM64 runtime or use a validated self-contained Windows ARM64 package.'
+        : 'Install the matching .NET 10 runtime for this platform.';
 
       return {
         code: 'runtimeUnavailable',
-        message: `PBIR Design Analyzer could not start the ${platformMessage} because a compatible .NET 8 runtime was not detected. ${windowsArmHint}`,
+        message: `PBIR Design Analyzer could not start the ${platformMessage} because a compatible .NET 10 runtime was not detected. ${windowsArmHint}`,
         detail: formatBackendLaunchDiagnostics(diagnostics, detail),
         diagnostics,
       };
@@ -248,7 +248,7 @@ export function describeBackendStartupFailure(
   if (/ENOENT|not found/i.test(detail)) {
     return {
       code: 'backendMissing',
-      message: `PBIR Design Analyzer could not launch the ${platformMessage}. Install .NET 8 and rebuild the packaged backend, or reinstall the correct VSIX for this platform.`,
+      message: `PBIR Design Analyzer could not launch the ${platformMessage}. Install .NET 10 and rebuild the packaged backend, or reinstall the correct VSIX for this platform.`,
       detail,
       diagnostics,
     };

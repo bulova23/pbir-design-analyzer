@@ -234,7 +234,7 @@ Most review behavior and scoring emphasis are managed through the extension work
 ## Requirements
 
 - VS Code 1.93+
-- .NET 8 available on the machine for the packaged analyzer backend on supported public targets
+- A current .NET 10 runtime for framework-dependent packages; Windows ARM64 includes its runtime
 - a local Power BI project using PBIP or PBIR files
 
 ## Supported Platforms
@@ -247,13 +247,15 @@ Most review behavior and scoring emphasis are managed through the extension work
 
 Install the VSIX that matches your operating system and architecture. Each package includes the correct backend binary for its target platform.
 
-Runtime expectation for the public `1.0.0` packages:
+Runtime requirements for .NET 10 builds:
 
-- Windows x64 requires the matching .NET 8 runtime
-- Windows arm64 ships with a self-contained backend for `1.0.0`
-- Linux x64 requires the matching .NET 8 runtime
-- macOS x64 requires the matching .NET 8 runtime
-- macOS arm64 requires the matching .NET 8 runtime
+- Windows x64 requires the matching .NET 10 runtime
+- Windows arm64 ships with a self-contained .NET 10 backend
+- Linux x64 requires the matching .NET 10 runtime
+- macOS x64 requires the matching .NET 10 runtime
+- macOS arm64 requires the matching .NET 10 runtime
+
+Use the current .NET 10 servicing release (10.0.16 or later) on a [supported operating system](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md). macOS builds require macOS 15 or later under the current support policy. Previously published .NET 8 packages retain their original prerequisite; rebuilding this revision produces .NET 10 packages.
 
 The Windows arm64 package is intentionally larger than the other target-specific VSIX files because it bundles the .NET runtime inside the backend payload for startup reliability on Windows 11 ARM.
 

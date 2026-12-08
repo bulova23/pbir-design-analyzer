@@ -175,7 +175,9 @@ Supported targets are:
 
 ### macOS Intel acceptance policy
 
-The `darwin-x64` package remains part of the five-target release set, but the hosted `macos-13` runner is not a release gate because it can remain queued indefinitely. The CI and release workflows therefore validate the package contents and target contract for `darwin-x64`; runtime acceptance is supplied by the retained local Rosetta packaged-workflow proof. Do not classify this target as unvalidated, and do not reintroduce a queued hosted Intel leg without a supported runner.
+The darwin-x64 package remains part of the five-target release set. The .NET 10 migration uses the supported macos-15-intel runner for native Intel acceptance and macos-15 for native Apple silicon acceptance. The older .NET 8 Rosetta evidence remains historical and does not certify new .NET 10 packages. Do not reintroduce the retired macos-13 runner. Both macOS native gates must complete on the candidate commit.
+
+All current backend projects require .NET 10. global.json selects SDK 10.0.405 with servicing patch roll-forward. Framework-dependent packages require a current .NET 10 runtime on the target machine; Windows ARM64 remains self-contained. Package verification checks runtimeconfig and deps identity for the selected RID and a bundled runtime at least 10.0.16. Historical release artifacts are not rewritten by rebuilding source.
 
 Bucket A removed runtime fallback to repo-local `service-dotnet/RpcHost/bin/Debug/...` and `Release/...` outputs.
 

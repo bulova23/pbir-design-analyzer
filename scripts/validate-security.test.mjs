@@ -9,7 +9,7 @@ const security = await import('./validate-security.mjs');
 const severities = ['info', 'low', 'moderate', 'high', 'critical'];
 const cleanAudit = () => ({ auditReportVersion: 2, vulnerabilities: {}, metadata: { vulnerabilities: { info: 0, low: 0, moderate: 0, high: 0, critical: 0, total: 0 } } });
 const project = 'service-dotnet/tests/Tests.csproj';
-const cleanNuget = (framework = 'net8.0-windows') => ({ version: 1, parameters: `--vulnerable --include-transitive --framework ${framework}`, sources: ['https://api.nuget.org/v3/index.json'], projects: [{ path: project }] });
+const cleanNuget = (framework = 'net10.0-windows') => ({ version: 1, parameters: `--vulnerable --include-transitive --framework ${framework}`, sources: ['https://api.nuget.org/v3/index.json'], projects: [{ path: project }] });
 const policy = () => ({ schemaVersion: 'security-baseline/v1', policy: { directHighOrCritical: 'fail-unless-approved-exception', transitiveHighOrCritical: 'baseline-required', baselineOwner: 'release-owner', baselineExpiry: '2026-12-31', secretScan: 'fail-on-detection', staticAnalysis: 'fail-on-error' }, approvedExceptions: [] });
 function finding(severity = 'high') {
   const audit = cleanAudit();
@@ -23,13 +23,13 @@ function approval(ecosystem = 'npm') {
 }
 function evaluate(overrides = {}) {
   assert.equal(typeof security.evaluateSecurity, 'function', 'testable policy evaluator must exist');
-  const reports = overrides.nugetReports ?? [{ project, framework: 'net8.0-windows', report: cleanNuget() }];
+  const reports = overrides.nugetReports ?? [{ project, framework: 'net10.0-windows', report: cleanNuget() }];
   const rpc = 'service-dotnet/RpcHost/RpcHost.csproj';
-  return security.evaluateSecurity({ npmAudit: cleanAudit(), nugetReports: [{ project, framework: 'net8.0-windows', report: cleanNuget() }], policy: policy(), today: '2026-12-08', runtimePackages: [], npmPackages: { 'node_modules/example': { version: '1.0.0', dev: true } }, ...overrides, nugetReports: [...reports, { project: rpc, framework: 'net8.0', report: { ...cleanNuget('net8.0'), projects: [{ path: rpc }] } }] }).failures;
+  return security.evaluateSecurity({ npmAudit: cleanAudit(), nugetReports: [{ project, framework: 'net10.0-windows', report: cleanNuget() }], policy: policy(), today: '2026-12-08', runtimePackages: [], npmPackages: { 'node_modules/example': { version: '1.0.0', dev: true } }, ...overrides, nugetReports: [...reports, { project: rpc, framework: 'net10.0', report: { ...cleanNuget('net10.0'), projects: [{ path: rpc }] } }] }).failures;
 }
 function nugetFinding() {
   const report = cleanNuget();
-  report.projects[0].frameworks = [{ framework: 'net8.0-windows', transitivePackages: [{ id: 'example', resolvedVersion: '1.0.0', vulnerabilities: [{ severity: 'High', advisoryurl: 'https://github.com/advisories/example' }] }] }];
+  report.projects[0].frameworks = [{ framework: 'net10.0-windows', transitivePackages: [{ id: 'example', resolvedVersion: '1.0.0', vulnerabilities: [{ severity: 'High', advisoryurl: 'https://github.com/advisories/example' }] }] }];
   return report;
 }
 
@@ -43,7 +43,7 @@ for (const [name, value] of [['error JSON', { error: {} }], ['missing fields', {
 for (const ecosystem of ['npm', 'nuget']) for (const [today, rejected] of [['2026-12-30', false], ['2026-12-31', false], ['2027-01-01', true]]) {
   test(`${ecosystem} approval uses inclusive UTC date ${today}`, () => {
     const p = policy(); p.approvedExceptions = [approval(ecosystem)];
-    const options = ecosystem === 'npm' ? { npmAudit: finding() } : { nugetReports: [{ project, framework: 'net8.0-windows', report: nugetFinding() }] };
+    const options = ecosystem === 'npm' ? { npmAudit: finding() } : { nugetReports: [{ project, framework: 'net10.0-windows', report: nugetFinding() }] };
     assert.equal(evaluate({ ...options, policy: p, today }).length > 0, rejected);
   });
 }
@@ -68,10 +68,10 @@ for (const [name, mutate] of [
 ]) test(`rejects policy ${name}`, () => {
   const p = policy(); p.approvedExceptions = [approval()]; mutate(p); assert.ok(evaluate({ policy: p }).length);
 });
-for (const [name, report] of [['missing projects', { version: 1 }], ['error logs', { ...cleanNuget(), logs: [{ level: 'error', message: 'unavailable' }] }], ['wrong project', { ...cleanNuget(), projects: [{ path: 'other.csproj' }] }], ['wrong framework', { ...cleanNuget(), projects: [{ path: project, frameworks: [{ framework: 'net9.0' }] }] }], ['malformed packages', { ...cleanNuget(), projects: [{ path: project, frameworks: [{ framework: 'net8.0-windows', transitivePackages: 'invalid' }] }] }]]) {
-  test(`rejects NuGet ${name}`, () => assert.ok(evaluate({ nugetReports: [{ project, framework: 'net8.0-windows', report }] }).length));
+for (const [name, report] of [['missing projects', { version: 1 }], ['error logs', { ...cleanNuget(), logs: [{ level: 'error', message: 'unavailable' }] }], ['wrong project', { ...cleanNuget(), projects: [{ path: 'other.csproj' }] }], ['wrong framework', { ...cleanNuget(), projects: [{ path: project, frameworks: [{ framework: 'net9.0' }] }] }], ['malformed packages', { ...cleanNuget(), projects: [{ path: project, frameworks: [{ framework: 'net10.0-windows', transitivePackages: 'invalid' }] }] }]]) {
+  test(`rejects NuGet ${name}`, () => assert.ok(evaluate({ nugetReports: [{ project, framework: 'net10.0-windows', report }] }).length));
 }
-test('rejects an unexpected vulnerable NuGet package', () => assert.ok(evaluate({ nugetReports: [{ project, framework: 'net8.0-windows', report: nugetFinding() }] }).length));
+test('rejects an unexpected vulnerable NuGet package', () => assert.ok(evaluate({ nugetReports: [{ project, framework: 'net10.0-windows', report: nugetFinding() }] }).length));
 
 function runProbe(npmResult = {}, dotnetResult = {}, testPolicy = policy(), runtimeResult = {}, blockEvidence = false) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pbir-security-runner-'));
@@ -113,7 +113,7 @@ test('valid npm exit 1 is evaluated rather than treated as scanner error', () =>
 });
 
 test('evaluator rejects missing production NuGet coverage', () => {
-  const result = security.evaluateSecurity({ npmAudit: cleanAudit(), npmPackages: {}, nugetReports: [{ project, framework: 'net8.0-windows', report: cleanNuget() }], policy: policy(), today: '2026-12-08' });
+  const result = security.evaluateSecurity({ npmAudit: cleanAudit(), npmPackages: {}, nugetReports: [{ project, framework: 'net10.0-windows', report: cleanNuget() }], policy: policy(), today: '2026-12-08' });
   assert.ok(result.failures.length);
 });
 test('CLI fails when its lockfile cannot be read, including temporary path aliases', () => {
@@ -149,11 +149,11 @@ test('an approved lockfile path cannot stand in for another npm package', () => 
 for (const [name, mutate] of [
   ['missing framework request', r => r.parameters = '--vulnerable --include-transitive'],
   ['wrong framework request', r => r.parameters = '--vulnerable --include-transitive --framework net9.0'],
-  ['empty present framework', r => r.projects[0].frameworks = [{ framework: 'net8.0-windows' }]],
+  ['empty present framework', r => r.projects[0].frameworks = [{ framework: 'net10.0-windows' }]],
   ['vulnerability feed warning', r => r.logs = [{ level: 'warning', message: 'NU1900: Error occurred while getting package vulnerability data' }]],
 ]) test(`NuGet fails closed for ${name}`, () => {
   const report = cleanNuget(); mutate(report);
-  assert.ok(evaluate({ nugetReports: [{ project, framework: 'net8.0-windows', report }] }).length);
+  assert.ok(evaluate({ nugetReports: [{ project, framework: 'net10.0-windows', report }] }).length);
 });
 test('npm exit 1 without threshold findings is a scanner failure', () => {
   const r = runProbe({ status: 1 }); assert.equal(r.code, 1); assert.doesNotMatch(r.messages, /Security policy passed/);

@@ -8,7 +8,7 @@
 
 - TypeScript
 - React
-- .NET 8
+- .NET 10
 - Jest
 - xUnit
 

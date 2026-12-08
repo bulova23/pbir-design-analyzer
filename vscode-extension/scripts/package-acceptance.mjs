@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync, spawn } from 'node:child_process';
 import { backendTargets } from './backend-targets.mjs';
+import { createOwnedBackendShutdown } from './packaged-process-shutdown.mjs';
 
 const extensionRoot = process.cwd();
 const repoRoot = path.resolve(extensionRoot, '..');
@@ -63,6 +64,7 @@ function fingerprint(value) {
 
 async function openPackagedBackend(command, args = []) {
   const child = spawn(command, args, { stdio: ['pipe', 'pipe', 'pipe'] });
+  const close = createOwnedBackendShutdown(child);
   let buffer = Buffer.alloc(0);
   const responses = new Map();
   child.stderr.on('data', () => {});
@@ -95,7 +97,7 @@ async function openPackagedBackend(command, args = []) {
       send(id, method, params);
       return waitFor(id);
     },
-    close: () => child.kill(),
+    close,
   };
 }
 
@@ -108,7 +110,7 @@ async function scorePackagedBackend(command, reportPath, args = []) {
     if (score.error || !score.result?.success) throw new Error(`Packaged score request failed: ${JSON.stringify(score)}`);
     return { protocolNegotiation: Boolean(initialization.result), ping: ping.result, score };
   } finally {
-    backend.close();
+    await backend.close();
   }
 }
 
@@ -188,7 +190,7 @@ async function runPackagedWorkflow(command, sourceDirectory, workflowRoot, args 
       workflowFixtureSha256: hashDirectory(disposableSource),
     };
   } finally {
-    backend.close();
+    await backend.close();
   }
 }
 

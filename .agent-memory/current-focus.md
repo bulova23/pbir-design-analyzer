@@ -4299,3 +4299,15 @@
 - Local fixes complete on fix/security-dependency-policy; all high/critical findings and package exceptions retired.
 - Full local checks and native macOS/minimum/current VS Code probes passed; evidence in docs/security/2026-12-08-remediation-validation.json.
 - Next: obtain explicit push/PR authorization and require hosted Security/CodeQL and Linux/Windows acceptance. Baseline review deadline remains December 31.
+
+## 2026-12-08 — .NET 10 LTS migration approved
+
+- Implementing the user-approved migration on chore/dotnet-10-lts in an isolated worktree.
+- SDK 10.0.405/runtime 10.0.16; preserve scoring, protocols, security and release targets.
+
+## 2026-12-08 — .NET 10 migration locally validated
+
+- Completed on chore/dotnet-10-lts: SDK10.0.405/runtime10.0.16, target projects/CI/prerequisites and package runtime validation updated.
+- Full local suites, five packages, native macOS and VS Code1.93/1.149 probes passed; scoring fingerprint unchanged.
+- Existing dormant Windows containment harness is unsafe to activate; documented separate bounded repair, no containment proof claimed. Normal Windows packaged-backend acceptance stays active.
+- Next: authorize migration integration/push for exact-commit hosted Security/CodeQL/native gates; no publication yet.

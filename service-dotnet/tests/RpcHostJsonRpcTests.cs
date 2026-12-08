@@ -40,7 +40,7 @@ namespace ServiceDotnet.Tests
                 "RpcHost",
                 "bin",
                 "Release",
-                "net8.0",
+                "net10.0",
                 "ModelingLanguageServer.dll"));
 
             Assert.True(File.Exists(rpcHostAssemblyPath), $"RpcHost assembly not found at {rpcHostAssemblyPath}");

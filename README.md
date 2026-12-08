@@ -171,13 +171,15 @@ The platform includes cross-page matrix navigation so reviewers can move from hi
 
 Each packaged release ships as a platform-targeted VSIX with the matching backend binary for that operating system and architecture.
 
-Runtime expectation for the public `1.0.0` packages:
+Runtime requirements for .NET 10 builds:
 
-- Windows x64 requires the matching .NET 8 runtime
-- Windows arm64 ships with a self-contained backend for `1.0.0`
-- Linux x64 requires the matching .NET 8 runtime
-- macOS x64 requires the matching .NET 8 runtime
-- macOS arm64 requires the matching .NET 8 runtime
+- Windows x64 requires the matching .NET 10 runtime
+- Windows arm64 ships with a self-contained .NET 10 backend
+- Linux x64 requires the matching .NET 10 runtime
+- macOS x64 requires the matching .NET 10 runtime
+- macOS arm64 requires the matching .NET 10 runtime
+
+Use the current .NET 10 servicing release (10.0.16 or later) on a [supported operating system](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md). macOS builds require macOS 15 or later under the current support policy. Previously published .NET 8 packages retain their original prerequisite; rebuilding this revision produces .NET 10 packages.
 
 The Windows arm64 package is intentionally larger than the other target-specific VSIX files because it bundles the .NET runtime inside the backend payload for startup reliability on Windows 11 ARM.
 

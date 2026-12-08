@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { validateBackendRuntime } from './backend-runtime-contract.mjs';
 
 const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const manifest = JSON.parse(fs.readFileSync('config/release-targets.json', 'utf8'));
@@ -36,6 +37,20 @@ if (!entrySet.has(backendEntry)) {
   throw new Error(`VSIX is missing the target backend entrypoint: ${backendEntry}`);
 }
 
+const runtimeConfigEntry = 'extension/backend/rpc/ModelingLanguageServer.runtimeconfig.json';
+const depsEntry = 'extension/backend/rpc/ModelingLanguageServer.deps.json';
+for (const required of [runtimeConfigEntry, depsEntry, 'extension/backend/rpc/ModelingLanguageServer.dll']) {
+  if (!entrySet.has(required)) throw new Error(`VSIX is missing backend runtime metadata: ${required}`);
+}
+const runtimeConfig = JSON.parse(execFileSync('unzip', ['-p', vsixPath, runtimeConfigEntry], { encoding: 'utf8' }));
+const deps = JSON.parse(execFileSync('unzip', ['-p', vsixPath, depsEntry], { encoding: 'utf8' }));
+const backendRuntime = validateBackendRuntime(runtimeConfig, deps, target);
+if (target.selfContained) {
+  for (const required of ['extension/backend/rpc/coreclr.dll', 'extension/backend/rpc/System.Private.CoreLib.dll']) {
+    if (!entrySet.has(required)) throw new Error(`Self-contained VSIX is missing bundled runtime file: ${required}`);
+  }
+}
+
 const forbiddenPrefixes = ['extension/node_modules/', 'extension/src/', 'extension/service-dotnet/'];
 const forbiddenEntries = entries.filter((entry) => forbiddenPrefixes.some((prefix) => entry.startsWith(prefix)));
 if (forbiddenEntries.length > 0) {
@@ -54,4 +69,5 @@ console.log(JSON.stringify({
   version: packageManifest.version,
   entryCount: entries.length,
   backendEntry,
+  backendRuntime,
 }, null, 2));

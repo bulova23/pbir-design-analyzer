@@ -13,7 +13,7 @@ npm_config_engine_strict=true npm ci
 
 This toolchain requirement applies to development. The shipped extension still supports VS Code 1.93 and emits JavaScript targeting Node 18. Do not change its host requirement as a side effect of upgrading build tooling.
 
-The .NET target remains 8.0. The repository global.json selects SDK 8.0.428 with patch roll-forward; Security verifies that the selected SDK is in the 8.0 line. Security installs the .NET 8 SDK and restores the audited project graph before scanning. For local validation use a .NET 8 SDK and runtime; a newer SDK alone does not guarantee the test host can run.
+The backend now targets .NET 10 LTS. The repository global.json selects SDK 10.0.405 with patch roll-forward; Security verifies that the selected SDK is in the 10.0 line. Security installs the .NET 10 SDK and restores the audited project graph before scanning. For local validation use a serviced .NET 10 SDK and runtime; a newer major SDK alone does not guarantee the test host can run. The December 8 security-remediation evidence records the earlier .NET 8 baseline and remains historical.
 
 ## Running the controls
 

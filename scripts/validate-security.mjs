@@ -6,8 +6,8 @@ import { spawnSync } from 'node:child_process';
 const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 const levels = ['info', 'low', 'moderate', 'high', 'critical'];
 const projects = [
-  { project: 'service-dotnet/tests/Tests.csproj', framework: 'net8.0-windows' },
-  { project: 'service-dotnet/RpcHost/RpcHost.csproj', framework: 'net8.0' },
+  { project: 'service-dotnet/tests/Tests.csproj', framework: 'net10.0-windows' },
+  { project: 'service-dotnet/RpcHost/RpcHost.csproj', framework: 'net10.0' },
 ];
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;

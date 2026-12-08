@@ -2531,3 +2531,5 @@ skips, and the known unrelated Phase 35E timeout flake.
 - Required Kilo DeepSeek review returned `REVIEW_UNAVAILABLE` twice; the approved bounded Codex fallback wrapper was unavailable, so no commit is authorized and review remains the next gate.
 
 - 2026-12-08 Codex: implemented approved security remediation in isolated branch; high/critical npm and NuGet findings cleared, all 13 exceptions retired, fail-closed policy/runtime proof added; local suites and five-target/native macOS/VS Code probes passed; hosted checks pending push approval.
+
+- 2026-12-08 Codex: implemented approved .NET10 LTS migration in isolated branch; all local regression/security/package/native macOS/VS Code probes passed with unchanged scoring; review tightened lifecycle/deps checks and deferred pre-existing unsafe containment activation; integration/hosted checks pending.

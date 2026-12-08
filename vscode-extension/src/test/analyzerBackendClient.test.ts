@@ -112,7 +112,7 @@ describe('analyzerBackendClient', () => {
       },
     );
 
-    expect(issue.message).toContain('.NET 8');
+    expect(issue.message).toContain('.NET 10');
     expect(issue.message).toContain('Windows ARM64');
     expect(issue.detail).toContain('VS Code target: win32-arm64');
     expect(issue.detail).toContain('Resolved backend path: C:\\temp\\ModelingLanguageServer.exe');

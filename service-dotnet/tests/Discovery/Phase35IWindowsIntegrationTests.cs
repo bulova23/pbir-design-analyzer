@@ -17,8 +17,8 @@ public sealed class Phase35IWindowsFactAttribute : FactAttribute
             ? "NotApplicable:Phase35I.WindowsIntegration:Windows OS is required"
             : RuntimeInformation.ProcessArchitecture != Architecture.X64
                 ? "NotApplicable:Phase35I.WindowsIntegration:x64 worker is required"
-                : !RuntimeInformation.FrameworkDescription.StartsWith(".NET 8", StringComparison.Ordinal)
-                    ? "NotApplicable:Phase35I.WindowsIntegration:.NET 8 test host is required"
+                : Environment.Version.Major != 10
+                    ? "NotApplicable:Phase35I.WindowsIntegration:.NET 10 test host is required"
                     : !Phase35IWindowsHarness.HasBuiltRunnerPackage()
                         ? "NotApplicable:Phase35I.WindowsIntegration:repository-owned inert runner is not built"
                     : null;
@@ -237,7 +237,7 @@ internal sealed class Phase35IWindowsHarness : IDisposable
         var executableHash = HashFile(executable);
         var packageHash = HashPackage(Path.Combine(workerRoot, "runner"));
         Runner = new("phase35i-inert-runner", "1.0.0", packageHash, "runner/Phase35I.InertRunner.exe", executableHash, "X64", "cert:phase35i-inert-runner/v1");
-        Profile = new("windows-worker-proof/v1", "Windows", "10.0.20348", "X64", "net8.0", "8.0.0", Runner.RunnerId, Runner.RunnerVersion, Runner.PackageHash, Runner.ExecutableSha256, Phase35IContracts.ContainmentProfileVersion, [Phase35HWorkloadType.ReturnSuccess, Phase35HWorkloadType.ReturnDeterministicHash, Phase35HWorkloadType.CreateBoundedArtifact, Phase35HWorkloadType.WaitUntilCancelled, Phase35HWorkloadType.WaitUntilTimeout, Phase35HWorkloadType.ReturnStructuredFailure], true, true, true);
+        Profile = new("windows-worker-proof/v1", "Windows", "10.0.20348", "X64", "net10.0", Environment.Version.ToString(), Runner.RunnerId, Runner.RunnerVersion, Runner.PackageHash, Runner.ExecutableSha256, Phase35IContracts.ContainmentProfileVersion, [Phase35HWorkloadType.ReturnSuccess, Phase35HWorkloadType.ReturnDeterministicHash, Phase35HWorkloadType.CreateBoundedArtifact, Phase35HWorkloadType.WaitUntilCancelled, Phase35HWorkloadType.WaitUntilTimeout, Phase35HWorkloadType.ReturnStructuredFailure], true, true, true);
         Request = CreateRequest(sessionId, timeout, activeProcessLimit, Phase35HWorkloadType.ReturnSuccess);
     }
 
@@ -258,9 +258,9 @@ internal sealed class Phase35IWindowsHarness : IDisposable
 
     internal static bool HasBuiltRunnerPackage()
     {
-        if (!OperatingSystem.IsWindows() || RuntimeInformation.ProcessArchitecture != Architecture.X64 || !RuntimeInformation.FrameworkDescription.StartsWith(".NET 8", StringComparison.Ordinal)) return false;
+        if (!OperatingSystem.IsWindows() || RuntimeInformation.ProcessArchitecture != Architecture.X64 || Environment.Version.Major != 10) return false;
         var repositoryRoot = FindRepositoryRootForAttribute();
-        return new[] { "Release", "Debug" }.Select(configuration => Path.Combine(repositoryRoot, "service-dotnet", RunnerDirectory, "bin", configuration, "net8.0")).Any(path => File.Exists(Path.Combine(path, "Phase35I.InertRunner.exe")));
+        return new[] { "Release", "Debug" }.Select(configuration => Path.Combine(repositoryRoot, "service-dotnet", RunnerDirectory, "bin", configuration, "net10.0")).Any(path => File.Exists(Path.Combine(path, "Phase35I.InertRunner.exe")));
     }
 
     internal Phase35IExecutionEvidence Execute(Phase35HWorkloadType workload, CancellationToken cancellationToken = default)
@@ -306,13 +306,13 @@ internal sealed class Phase35IWindowsHarness : IDisposable
     {
         if (!OperatingSystem.IsWindows()) throw SkipException.ForSkip(SkipPrefix + "Windows OS is required");
         if (RuntimeInformation.ProcessArchitecture != Architecture.X64) throw SkipException.ForSkip(SkipPrefix + "x64 worker is required");
-        if (!RuntimeInformation.FrameworkDescription.StartsWith(".NET 8", StringComparison.Ordinal)) throw SkipException.ForSkip(SkipPrefix + ".NET 8 test host is required");
+        if (Environment.Version.Major != 10) throw SkipException.ForSkip(SkipPrefix + ".NET 10 test host is required");
     }
 
     private static string LocateRunnerPackage()
     {
         var repositoryRoot = FindRepositoryRoot();
-        var candidates = new[] { "Release", "Debug" }.Select(configuration => Path.Combine(repositoryRoot, "service-dotnet", RunnerDirectory, "bin", configuration, "net8.0"));
+        var candidates = new[] { "Release", "Debug" }.Select(configuration => Path.Combine(repositoryRoot, "service-dotnet", RunnerDirectory, "bin", configuration, "net10.0"));
         var package = candidates.FirstOrDefault(path => File.Exists(Path.Combine(path, "Phase35I.InertRunner.exe")));
         if (package is null) throw SkipException.ForSkip(SkipPrefix + "certified repository-owned inert runner is not built");
         return package;

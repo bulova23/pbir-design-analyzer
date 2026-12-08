@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "dotnet-migration-validation/v1",
+  "date": "2026-12-08",
+  "baseCommit": "126ed6580bb8227d3d60c00210f95960e459928f",
+  "status": "local-validation-complete-hosted-acceptance-pending",
+  "toolchain": {
+    "sdk": "10.0.405",
+    "runtime": "10.0.16",
+    "node": "24.22.1",
+    "npm": "12.2.3",
+    "platform": "darwin-arm64",
+    "sdkInstall": "Isolated validation SDK; other repositories/system SDKs unchanged"
+  },
+  "projects": [
+    {
+      "project": "service-dotnet/PbirDesignAnalyzer.Core.csproj",
+      "targetFramework": "net10.0"
+    },
+    {
+      "project": "service-dotnet/Phase35E/Phase35E.Runtime.csproj",
+      "targetFramework": "net10.0"
+    },
+    {
+      "project": "service-dotnet/Phase35I.InertRunner/Phase35I.InertRunner.csproj",
+      "targetFramework": "net10.0"
+    },
+    {
+      "project": "service-dotnet/Phase35I.Runtime/Phase35I.Runtime.csproj",
+      "targetFramework": "net10.0-windows"
+    },
+    {
+      "project": "service-dotnet/RpcHost/RpcHost.csproj",
+      "targetFramework": "net10.0"
+    },
+    {
+      "project": "service-dotnet/tests/Fixtures/Phase35ESandboxFixture/Phase35ESandboxFixture.csproj",
+      "targetFramework": "net10.0"
+    },
+    {
+      "project": "service-dotnet/tests/Tests.csproj",
+      "targetFramework": "net10.0-windows"
+    },
+    {
+      "project": "service-dotnet/tools/StoryAssessmentValidationExport/StoryAssessmentValidationExport.csproj",
+      "targetFramework": "net10.0"
+    }
+  ],
+  "compilerWarnings": {
+    "baselineUniqueCSWarnings": 86,
+    "migrationUniqueCSWarnings": 86,
+    "newCSWarnings": 0
+  },
+  "tests": {
+    "nodeSecurityRuntimePackagingLifecycle": 97,
+    "backendPassed": 1067,
+    "backendExpectedWindowsOnlySkipped": 11,
+    "extensionPassed": 533,
+    "webviewPassed": 140,
+    "characterizationRepeats": 2
+  },
+  "checks": {
+    "node-tests": 0,
+    "backend": 0,
+    "policy": 0,
+    "extension": 0,
+    "lint": 0,
+    "contract": 0,
+    "protocol": 0,
+    "docs": 0,
+    "release": 0
+  },
+  "npmLockfileUnchanged": true,
+  "security": {
+    "npmHigh": 0,
+    "npmCritical": 0,
+    "npmModerate": 19,
+    "nugetVulnerabilities": 0,
+    "exceptions": 0,
+    "baselineDeadlineUnchanged": "2026-12-31"
+  },
+  "packages": [
+    {
+      "target": "win32-x64",
+      "sha256": "8017073c0f25d6702e4fffff5f0c51dd1b612e37c1cd95dbbac1062d1c0230bd",
+      "bytes": 2755017,
+      "runtime": {
+        "framework": "net10.0",
+        "runtimeVersion": "10.0.0",
+        "runtimeId": "win-x64",
+        "selfContained": false
+      },
+      "verified": true
+    },
+    {
+      "target": "win32-arm64",
+      "sha256": "f38f6f779908638815682e03f035795f9fb764165710116ba753e993128dcaa6",
+      "bytes": 37935885,
+      "runtime": {
+        "framework": "net10.0",
+        "runtimeVersion": "10.0.16",
+        "runtimeId": "win-arm64",
+        "selfContained": true
+      },
+      "verified": true
+    },
+    {
+      "target": "linux-x64",
+      "sha256": "dd150e53a89ff941764d44b858031454fb58136296cbba7288ae4aff95abb2b8",
+      "bytes": 2715622,
+      "runtime": {
+        "framework": "net10.0",
+        "runtimeVersion": "10.0.0",
+        "runtimeId": "linux-x64",
+        "selfContained": false
+      },
+      "verified": true
+    },
+    {
+      "target": "darwin-x64",
+      "sha256": "7c22ae9dffd693a86e31d8ebe801f613045000cba6d6de399120f4b4763959e1",
+      "bytes": 2715037,
+      "runtime": {
+        "framework": "net10.0",
+        "runtimeVersion": "10.0.0",
+        "runtimeId": "osx-x64",
+        "selfContained": false
+      },
+      "verified": true
+    },
+    {
+      "target": "darwin-arm64",
+      "sha256": "4e8bfb4cfb4bd4bd1bde93932fc8c6b1112a1221efbbfff8a9002237a41334aa",
+      "bytes": 2713285,
+      "runtime": {
+        "framework": "net10.0",
+        "runtimeVersion": "10.0.0",
+        "runtimeId": "osx-arm64",
+        "selfContained": false
+      },
+      "verified": true
+    }
+  ],
+  "runtimeVersionFieldMeaning": "For framework-dependent artifacts, runtimeVersion is the runtimeconfig minimum framework version (10.0.0); the actual tested serviced host was 10.0.16. Self-contained runtimeVersion identifies the bundled runtime.",
+  "loadedNativeRuntime": {
+    "target": "darwin-arm64",
+    "runtimeVersion": "10.0.16",
+    "proof": "Loaded libcoreclr from the owned packaged backend process"
+  },
+  "nativeAcceptance": {
+    "target": "darwin-arm64",
+    "runtimeProof": true,
+    "runtimeMode": "native",
+    "compositeScore": 71.25,
+    "normalizedFingerprint": "9d3393ff372deb045ee228dabefa31053a8119ff9e4ae0ddddd66d3209b7c9a9",
+    "mutationWorkflow": "PASS",
+    "rollbackWorkflow": "PASS",
+    "exportWorkflow": "PASS"
+  },
+  "baselineScoringFingerprint": "9d3393ff372deb045ee228dabefa31053a8119ff9e4ae0ddddd66d3209b7c9a9",
+  "scoreFingerprintUnchanged": true,
+  "goldensChanged": false,
+  "hostProbes": [
+    {
+      "vscode": "1.93.0",
+      "node": "20.15.1",
+      "activated": true,
+      "panels": [
+        "Design Analyzer Configuration",
+        "PBIR Optimization Report",
+        "Report Design Studio"
+      ],
+      "fixtureScored": true,
+      "compositeScore": 71.25,
+      "bundledPdfRenderer": true,
+      "pdfBytes": 41908,
+      "standardFonts": true
+    },
+    {
+      "vscode": "1.149.0",
+      "node": "24.22.3",
+      "activated": true,
+      "panels": [
+        "Design Analyzer Configuration",
+        "PBIR Optimization Report",
+        "Report Design Studio"
+      ],
+      "fixtureScored": true,
+      "compositeScore": 71.25,
+      "bundledPdfRenderer": true,
+      "pdfBytes": 41908,
+      "standardFonts": true
+    }
+  ],
+  "hostProbeMethod": "Isolated candidate VSIX and disposable fixture; execute activation/scoring/panel commands and exercise existing bundled PDF functions through in-memory test access. No shipped exports changed; no DOM visual audit or interactive Save dialog claim.",
+  "review": {
+    "independentWholeBranchReviews": 1,
+    "verdictBeforeFixes": "Request changes",
+    "disposition": "One focused fix pass; material findings covered by regression tests and unsafe new CI activation removed. No second reviewer requested.",
+    "deferredMinors": []
+  },
+  "deferredContainment": {
+    "status": "Not activated; no containment proof claimed",
+    "preExistingDefects": [
+      "AttemptNestedChild recursively launches itself without a finite bound",
+      "Child test uses bare Process.Start outside the containment Job",
+      "Artifact assertion compares text with numeric enum evidence"
+    ],
+    "scope": "Existing conditional discovery retained and retargeted; unsafe cases not executed. Normal Windows packaged-backend acceptance remains active.",
+    "requiredFollowUp": "Separate bounded Job-owned harness repair and real Windows validation before enabling the suite"
+  },
+  "pending": [
+    "Exact-commit hosted Security/CodeQL on .NET 10",
+    "Linux and Windows x64 native packaged acceptance on the candidate commit",
+    "Native macOS 15 ARM and macOS 15 Intel hosted gates",
+    "Native Windows ARM64 execution remains unproven; self-contained runtime/metadata verified",
+    "Release version administration before any public .NET 10 release"
+  ],
+  "sources": [
+    "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json",
+    "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+    "https://learn.microsoft.com/en-us/dotnet/core/compatibility/10",
+    "https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md",
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+  ],
+  "rulings": [
+    {
+      "decision": "Direct .NET 10 migration instead of SDK-only or .NET 8 dual target",
+      "reason": "User approved removing the unsupported runtime dependency",
+      "costIfWrong": "Backend runtime prerequisite is intentionally raised; old installations require a new runtime."
+    },
+    {
+      "decision": "Current serviced SDK 10.0.405/runtime 10.0.16 and logging packages10.0.16",
+      "reason": "Official December 8 servicing metadata and NuGet versions verified",
+      "costIfWrong": "Contributors need the selected SDK; later servicing updates require normal maintenance."
+    },
+    {
+      "decision": "Preserve Node18 output, VSCode1.93 and all protocol/scoring/authority contracts",
+      "reason": "Backend upgrade does not justify changing extension or execution boundaries",
+      "costIfWrong": "Any remaining runtime-specific compatibility risk needs host/platform acceptance."
+    },
+    {
+      "decision": "Use supported macOS15 ARM and macOS15-intel native gates",
+      "reason": "macOS14 no longer supported for .NET10; prior .NET8 Rosetta evidence is historical",
+      "costIfWrong": "Native hosted acceptance must complete; minimum supported OS changes need clear release notes."
+    },
+    {
+      "decision": "Remove proposed Windows inert runner CI activation",
+      "reason": "Review exposed pre-existing unsafe recursion/unowned launch; not required for normal packaged backend acceptance",
+      "costIfWrong": "Containment proof remains deferred until separately repaired and validated."
+    },
+    {
+      "decision": "Observe owned backend close at spawn and bound shutdown without signaling exited or unrelated processes",
+      "reason": "Windows functional acceptance had failed during cleanup; exit codes alone do not prove handle closure",
+      "costIfWrong": "Real Windows cleanup still requires hosted validation; failures remain terminal."
+    },
+    {
+      "decision": "Retain generic legacy profile/negative fixtures and historical release evidence",
+      "reason": "Retarget maintained paths while preserving wire compatibility and historical truth",
+      "costIfWrong": "Legacy fixture strings must not be mistaken for current runtime prerequisites."
+    },
+    {
+      "decision": "Exclude generated tracked backend binaries from source diff",
+      "reason": "Packaging rebuilds and verifies candidate VSIX metadata; generated cache changes must not pollute source repair",
+      "costIfWrong": "Future packaging must continue rebuilding rather than trusting cached targets."
+    },
+    {
+      "decision": "No release bump, shared-main merge, push or publication in this implementation step",
+      "reason": "Those are separate integration/release actions; original checkout notes stay preserved",
+      "costIfWrong": "Hosted checks and distribution remain pending authorization."
+    }
+  ]
+}
