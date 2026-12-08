@@ -2529,3 +2529,5 @@ skips, and the known unrelated Phase 35E timeout flake.
 - Added two test-only characterizations for the existing Dashboard Density whitespace-balance heuristic: a 340 px dead-zone finding with its existing 5-point density penalty and a 200 px below-threshold non-finding. No scoring implementation or penalty changed.
 - Focused coverage passed 2/2; `PbirScoringServiceTests` passed 142/142; `git diff --check` passed. Existing nullable warnings were emitted during build.
 - Required Kilo DeepSeek review returned `REVIEW_UNAVAILABLE` twice; the approved bounded Codex fallback wrapper was unavailable, so no commit is authorized and review remains the next gate.
+
+- 2026-12-08 Codex: implemented approved security remediation in isolated branch; high/critical npm and NuGet findings cleared, all 13 exceptions retired, fail-closed policy/runtime proof added; local suites and five-target/native macOS/VS Code probes passed; hosted checks pending push approval.

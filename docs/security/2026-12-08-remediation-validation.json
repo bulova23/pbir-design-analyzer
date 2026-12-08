@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "security-remediation-validation/v1",
+  "date": "2026-12-08",
+  "baseCommit": "123a6c82c9b37a500040e7a484471e9a16081f44",
+  "toolchain": {
+    "node": "24.22.1",
+    "npm": "12.2.3",
+    "dotnetSdk": "8.0.428",
+    "platform": "darwin-arm64"
+  },
+  "checks": {
+    "frozen-install": 0,
+    "security-tests": 0,
+    "backend-tests": 0,
+    "characterization": 0,
+    "policy": 0,
+    "build": 0,
+    "extension-tests": 0,
+    "lint": 0,
+    "contract": 0,
+    "protocol": 0,
+    "docs": 0,
+    "release-contract": 0,
+    "runtime": 0,
+    "dependency-tree": 0,
+    "package-all": 0,
+    "lock-unchanged": true,
+    "security-tests-count": 78
+  },
+  "tests": {
+    "securityAndRuntime": 78,
+    "extension": 533,
+    "webview": 140,
+    "backendPassed": 1067,
+    "backendWindowsOnlySkipped": 11,
+    "characterizationRepeats": 2
+  },
+  "audit": {
+    "high": 0,
+    "critical": 0,
+    "moderate": 19,
+    "approvedExceptions": 0,
+    "baselineDeadlineUnchanged": "2026-12-31",
+    "inheritedProductionOmitEnvironmentChecked": true,
+    "npmFindings": [
+      {
+        "package": "@jest/core",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "@jest/expect",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "@jest/globals",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "@jest/reporters",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "@jest/transform",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "@vscode/vsce",
+        "severity": "moderate",
+        "versions": [
+          "3.9.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "babel-jest",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "babel-plugin-istanbul",
+        "severity": "moderate",
+        "versions": [
+          "8.0.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "glob",
+        "severity": "moderate",
+        "versions": [
+          "13.0.7"
+        ],
+        "advisories": [
+          "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
+        ]
+      },
+      {
+        "package": "jest",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "jest-circus",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "jest-cli",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "jest-config",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "jest-resolve-dependencies",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "jest-runner",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "jest-runtime",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "jest-snapshot",
+        "severity": "moderate",
+        "versions": [
+          "30.5.2"
+        ],
+        "advisories": []
+      },
+      {
+        "package": "minimatch",
+        "severity": "moderate",
+        "versions": [
+          "10.2.6"
+        ],
+        "advisories": [
+          "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+        ]
+      },
+      {
+        "package": "test-exclude",
+        "severity": "moderate",
+        "versions": [
+          "7.0.2"
+        ],
+        "advisories": []
+      }
+    ],
+    "nugetReports": [
+      {
+        "project": "service-dotnet/tests/Tests.csproj",
+        "framework": "net8.0-windows",
+        "findings": []
+      },
+      {
+        "project": "service-dotnet/RpcHost/RpcHost.csproj",
+        "framework": "net8.0",
+        "findings": []
+      }
+    ]
+  },
+  "packages": [
+    {
+      "target": "win32-x64",
+      "sha256": "22233bc2c0a411ff5923742b2df9cf424dc18bb033e76d884a317870323fc519",
+      "bytes": 2824951,
+      "contentsVerified": true
+    },
+    {
+      "target": "win32-arm64",
+      "sha256": "178c90d0554ae3f1c56b59a91994dc897c842271f63733c96c770573ef2008f6",
+      "bytes": 35611198,
+      "contentsVerified": true
+    },
+    {
+      "target": "linux-x64",
+      "sha256": "38448b4735e079385e983c0daa4a50966b21b104e5ac8a474f056bb1f400d49d",
+      "bytes": 2788061,
+      "contentsVerified": true
+    },
+    {
+      "target": "darwin-x64",
+      "sha256": "fd472262169970bd4255a0f2584d2b0f62c93bc0e93b09d3fd62f7b58ad54842",
+      "bytes": 2787163,
+      "contentsVerified": true
+    },
+    {
+      "target": "darwin-arm64",
+      "sha256": "066e4e2da0c2d0b3fc3f177af053e76d9a17f6379bee1206c21483753e4ddf12",
+      "bytes": 2785694,
+      "contentsVerified": true
+    }
+  ],
+  "nativeAcceptance": {
+    "target": "darwin-arm64",
+    "version": "1.0.0",
+    "runtimeProof": true,
+    "runtimeMode": "native",
+    "compositeScore": 71.25,
+    "normalizedFingerprint": "9d3393ff372deb045ee228dabefa31053a8119ff9e4ae0ddddd66d3209b7c9a9",
+    "mutationWorkflow": "PASS",
+    "rollbackWorkflow": "PASS",
+    "exportWorkflow": "PASS"
+  },
+  "hostProbes": [
+    {
+      "vscode": "1.93.0",
+      "node": "20.15.1",
+      "activated": true,
+      "panels": [
+        "Design Analyzer Configuration",
+        "PBIR Optimization Report",
+        "Report Design Studio"
+      ],
+      "fixtureScored": true,
+      "compositeScore": 71.25,
+      "bundledPdfRenderer": true,
+      "pdfBytes": 41900,
+      "standardFonts": true
+    },
+    {
+      "vscode": "1.149.0",
+      "node": "24.22.3",
+      "activated": true,
+      "panels": [
+        "Design Analyzer Configuration",
+        "PBIR Optimization Report",
+        "Report Design Studio"
+      ],
+      "fixtureScored": true,
+      "compositeScore": 71.25,
+      "bundledPdfRenderer": true,
+      "pdfBytes": 41900,
+      "standardFonts": true
+    }
+  ],
+  "hostProbeMethod": "Isolated packaged extension and disposable fixture; execute scoring and panel commands, then exercise existing bundled PDF functions through in-memory test access without adding shipped exports. Panel creation and renderer execution were checked; no DOM visual audit or interactive Save dialog was performed.",
+  "pending": [
+    "Hosted Dependency policy and CodeQL on the resulting commit",
+    "Linux and Windows native acceptance",
+    "Windows-only integration tests"
+  ],
+  "review": {
+    "independentReviews": 1,
+    "actionableFindings": "Addressed in one focused fix pass with regression tests",
+    "deferredMinors": []
+  },
+  "rulings": [
+    {
+      "decision": "Preserved main checkout and used isolated clean-base worktree",
+      "reason": "Original memory/document changes must remain intact",
+      "risk": "Integration must account for original uncommitted documentation."
+    },
+    {
+      "decision": "Used an isolated .NET 8 SDK for local checks and added global SDK selection",
+      "reason": "The machine default only supplied .NET 11; newer SDK does not supply net8 test runtime",
+      "risk": "Contributors need the documented .NET 8 toolchain."
+    },
+    {
+      "decision": "Used devEngines for Node24/npm12 tooling and retained Node18 output/VSCode1.93",
+      "reason": "Build-tool changes must not raise the shipped host contract",
+      "risk": "Future runtime imports still need host compatibility checks."
+    },
+    {
+      "decision": "Accepted NuGet clean project shape without frameworks only with exact requested framework parameters",
+      "reason": "Real .NET 8 --vulnerable JSON deliberately omits framework arrays for clean projects",
+      "risk": "Future incompatible scanner schema fails closed and needs review."
+    },
+    {
+      "decision": "Corrected official TypeScript lint preset migration and four scoped diagnostics",
+      "reason": "Required lint gate otherwise failed; no global security suppression",
+      "risk": "RPC wrapper now preserves a non-enumerable error cause, covered by focused test."
+    },
+    {
+      "decision": "Changed per-target CI artifact names",
+      "reason": "Existing immutable-name collision threatened planned matrix acceptance",
+      "risk": "External consumers of old CI artifact names need the target-specific names."
+    },
+    {
+      "decision": "Excluded generated tracked backend artifacts and retained candidate VSIX evidence",
+      "reason": "Packaging must not introduce 207 generated runtime changes into this source repair",
+      "risk": "Candidate VSIX files remain local build artifacts until hosted validation."
+    },
+    {
+      "decision": "Retained December31 baseline deadline with zero exceptions",
+      "reason": "Approval did not authorize expiry renewal",
+      "risk": "Gate requires owner baseline review before January1."
+    },
+    {
+      "decision": "Retained evidence/worktree; did not push or publish",
+      "reason": "External communication and deletion require explicit approval",
+      "risk": "Hosted/platform acceptance remains pending."
+    }
+  ]
+}

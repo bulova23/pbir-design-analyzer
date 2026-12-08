@@ -2,6 +2,8 @@ name: Security
 
 on:
   pull_request:
+  schedule:
+    - cron: '23 6 * * *'
   push:
     branches: [ main ]
 
@@ -15,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
       - uses: github/codeql-action/init@v3
         with:
           languages: csharp, javascript-typescript
@@ -28,10 +33,37 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24.22.1
           cache: npm
           cache-dependency-path: vscode-extension/package-lock.json
+      - name: Use validated npm toolchain
+        run: npm install --global npm@12.2.3
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify selected .NET SDK
+        shell: bash
+        run: |
+          dotnet --version
+          [[ "$(dotnet --version)" == 8.0.* ]]
+      - name: Restore audited backend graphs
+        run: dotnet restore service-dotnet/tests/Tests.csproj -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low -warnaserror:NU1900,NU1905
       - working-directory: vscode-extension
         run: npm ci
+        env:
+          npm_config_engine_strict: 'true'
+      - name: Verify security policy rejection cases
+        run: node --test scripts/validate-security.test.mjs
+      - name: Verify dependency floors and runtime bundles
+        working-directory: vscode-extension
+        run: npm run validate:security-runtime
       - working-directory: vscode-extension
         run: node ../scripts/validate-security.mjs
+      - name: Retain bounded security evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-policy-evidence
+          path: .security-evidence/dependency-policy.json
+          retention-days: 14
+          if-no-files-found: error

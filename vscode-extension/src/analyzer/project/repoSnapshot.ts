@@ -134,7 +134,7 @@ export async function createRepositorySnapshot(
       return;
     }
 
-    let entries: fs.Dirent[] = [];
+    let entries: fs.Dirent[];
     try {
       entries = await fileSystem.readdir(currentPath, { withFileTypes: true });
     } catch {

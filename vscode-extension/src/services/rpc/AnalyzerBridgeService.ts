@@ -199,7 +199,10 @@ export class AnalyzerBridgeService extends EventEmitter {
         this.outputChannel.appendLine(`Stack: ${error.stack}`);
       }
 
-      throw new Error(`RPC request failed: ${message}`);
+      const failure = new Error(`RPC request failed: ${message}`);
+      // Preserve diagnostic causality without widening the ES2020 type/runtime contract.
+      Object.defineProperty(failure, 'cause', { value: error, configurable: true, writable: true });
+      throw failure;
     } finally {
       if (timeoutHandle) {
         clearTimeout(timeoutHandle);

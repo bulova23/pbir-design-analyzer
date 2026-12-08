@@ -32,3 +32,6 @@ tmp/
 .env.*
 
 Claude outputs/
+
+# Bounded local/CI scanner evidence
+.security-evidence/

@@ -4288,3 +4288,14 @@
 - Completed repair: kept `pbir-authoring-rpc/v1` Analyze independent for explicit authoring workflows and restored Optimization Report scoring to the existing `model/pbir/scoreReport` analyzer route.
 - Regression coverage now proves the UI request shape, adapter missing-params boundary, and dispatcher Analyze-specific validation. Focused/full backend and extension tests, production build, VSIX packaging, and `git diff --check` passed.
 - Next: review the diff in the release branch; no additional authoring compatibility layer is needed.
+
+## 2026-12-08 — Approved security remediation
+
+- Implementing the approved December 8 handoff on fix/security-dependency-policy.
+- Preserve controls and Node 18 emitted runtime compatibility; use Node 24 tooling.
+
+## 2026-12-08 — Security remediation local verification complete
+
+- Local fixes complete on fix/security-dependency-policy; all high/critical findings and package exceptions retired.
+- Full local checks and native macOS/minimum/current VS Code probes passed; evidence in docs/security/2026-12-08-remediation-validation.json.
+- Next: obtain explicit push/PR authorization and require hosted Security/CodeQL and Linux/Windows acceptance. Baseline review deadline remains December 31.

@@ -30,7 +30,7 @@ export function evaluateFixOutcome(
     const previous = previousFindings.get(findingId);
     const next = nextFindings.get(findingId);
 
-    let status: FixOutcomeStatus = 'Unexpected';
+    let status: FixOutcomeStatus;
     if (!next) {
       status = 'Resolved';
     } else if (!previous) {

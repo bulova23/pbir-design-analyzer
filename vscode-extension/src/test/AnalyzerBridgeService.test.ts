@@ -197,6 +197,20 @@ describe('AnalyzerBridgeService', () => {
     expect(joined).not.toContain('/tmp/evidence.json');
   });
 
+  it('retains the original RPC failure as a non-enumerable cause', async () => {
+    const bridge = AnalyzerBridgeService.getInstance();
+    const original = new Error('transport failed');
+    const client = new FakeLanguageClient(async (method) => {
+      if (method === 'model/ping') return { success: true, data: { status: 'ready' } };
+      throw original;
+    });
+    await bridge.initialize(client as never);
+    const failure = await bridge.executeRequest('model/pbir/getTree', {}).catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(Error);
+    expect((failure as Error).message).toBe('RPC request failed: transport failed');
+    expect(Object.getOwnPropertyDescriptor(failure, 'cause')).toMatchObject({ value: original, enumerable: false });
+  });
+
   it('sends a bare two-argument request when no cancellation token is provided', async () => {
     const bridge = AnalyzerBridgeService.getInstance();
     const client = new ArityRecordingLanguageClient();

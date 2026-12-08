@@ -101,7 +101,7 @@ async function resolveReportRoot(projectRoot: string): Promise<string | undefine
     return projectRoot;
   }
 
-  let entries: fs.Dirent[] = [];
+  let entries: fs.Dirent[];
   try {
     entries = await fs.promises.readdir(projectRoot, { withFileTypes: true });
   } catch {

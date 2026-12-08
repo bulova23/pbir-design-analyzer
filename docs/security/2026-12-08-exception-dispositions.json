@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "security-exception-dispositions/v1",
+  "date": "2026-12-08",
+  "baselineCommit": "123a6c82c9b37a500040e7a484471e9a16081f44",
+  "baselineReviewDeadline": "2026-12-31",
+  "exceptionsRemaining": 0,
+  "items": [
+    {
+      "package": "vite",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "dev-only",
+      "oldPaths": [
+        {
+          "path": "node_modules/vite",
+          "version": "6.4.2",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/vite",
+          "version": "6.4.6",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [],
+      "advisories": [
+        "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+        "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+        "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+        "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+        "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+        "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+        "https://github.com/advisories/GHSA-v6wh-96g9-6wx3"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "System.Net.Http",
+      "ecosystem": "nuget",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-test-runtime",
+      "oldPaths": [
+        {
+          "chain": "Tests.csproj -> xunit.extensibility.core/execution 2.6.2 -> NETStandard.Library 1.6.1 -> System.Net.Http",
+          "version": "4.3.0"
+        }
+      ],
+      "currentPaths": [],
+      "advisories": [
+        "https://github.com/advisories/GHSA-7jgj-8wvc-jh57"
+      ],
+      "disposition": "Retired: xUnit 2.9.3 removes legacy dependency; both scanned .NET graphs clean."
+    },
+    {
+      "package": "System.Text.RegularExpressions",
+      "ecosystem": "nuget",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-test-runtime",
+      "oldPaths": [
+        {
+          "chain": "Tests.csproj -> xunit.extensibility.core/execution 2.6.2 -> NETStandard.Library 1.6.1 -> System.Text.RegularExpressions",
+          "version": "4.3.0"
+        }
+      ],
+      "currentPaths": [],
+      "advisories": [
+        "https://github.com/advisories/GHSA-cmhx-cq75-c4mj"
+      ],
+      "disposition": "Retired: xUnit 2.9.3 removes legacy dependency; both scanned .NET graphs clean."
+    },
+    {
+      "package": "brace-expansion",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "2.1.0",
+          "developmentOnly": false
+        },
+        {
+          "path": "node_modules/minimatch/node_modules/brace-expansion",
+          "version": "5.0.5",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+          "version": "5.1.4",
+          "developmentOnly": true
+        },
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+          "version": "5.1.4",
+          "developmentOnly": true
+        },
+        {
+          "path": "node_modules/brace-expansion",
+          "version": "2.1.8",
+          "developmentOnly": false
+        },
+        {
+          "path": "node_modules/eslint/node_modules/brace-expansion",
+          "version": "5.1.4",
+          "developmentOnly": true
+        },
+        {
+          "path": "node_modules/minimatch/node_modules/brace-expansion",
+          "version": "5.1.4",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/minimatch",
+          "version": "10.2.5",
+          "requested": "^5.0.5"
+        },
+        {
+          "path": "node_modules/vscode-languageclient/node_modules/minimatch",
+          "version": "5.1.9",
+          "requested": "^2.0.1"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+        "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+        "https://github.com/advisories/GHSA-jxxr-4gwj-5jf2",
+        "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+        "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+        "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+        "https://github.com/advisories/GHSA-rgw5-rvv9-x895"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Includes shipped runtime path through vscode-languageclient/minimatch."
+    },
+    {
+      "package": "fast-uri",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/fast-uri",
+          "version": "3.1.2",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/fast-uri",
+          "version": "3.1.9",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/@secretlint/config-loader/node_modules/ajv",
+          "version": "8.20.0",
+          "requested": "^3.0.1"
+        },
+        {
+          "path": "node_modules/table/node_modules/ajv",
+          "version": "8.20.0",
+          "requested": "^3.0.1"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-333x-w4r6-6crp",
+        "https://github.com/advisories/GHSA-4c8g-83qw-93j6",
+        "https://github.com/advisories/GHSA-7p8r-x3mc-p8w7",
+        "https://github.com/advisories/GHSA-f65p-4m7j-42xc",
+        "https://github.com/advisories/GHSA-fph4-wmhf-6fwf",
+        "https://github.com/advisories/GHSA-hrr3-gc8f-f4qj",
+        "https://github.com/advisories/GHSA-jqff-g426-hqxp",
+        "https://github.com/advisories/GHSA-qw65-cvwx-89v3",
+        "https://github.com/advisories/GHSA-v2hh-gcrm-f6hx",
+        "https://github.com/advisories/GHSA-w74x-v6f9-j3xg",
+        "https://github.com/advisories/GHSA-xhq7-xmqj-769h"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "form-data",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/form-data",
+          "version": "4.0.5",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/form-data",
+          "version": "4.0.7",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/@vscode/vsce",
+          "version": "3.9.2",
+          "requested": "^4.0.0"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-hmw2-7cc7-3qxx"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "js-yaml",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config/node_modules/js-yaml",
+          "version": "3.15.2",
+          "developmentOnly": true
+        },
+        {
+          "path": "node_modules/js-yaml",
+          "version": "4.3.2",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config/node_modules/js-yaml",
+          "version": "3.15.2",
+          "developmentOnly": true
+        },
+        {
+          "path": "node_modules/js-yaml",
+          "version": "4.3.2",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/@istanbuljs/load-nyc-config",
+          "version": "1.1.0",
+          "requested": "^3.13.1"
+        },
+        {
+          "path": "node_modules/@textlint/linter-formatter",
+          "version": "15.7.1",
+          "requested": "^4.1.1"
+        },
+        {
+          "path": "node_modules/rc-config-loader",
+          "version": "4.1.4",
+          "requested": "^4.1.1"
+        }
+      ],
+      "advisories": [],
+      "originalAuditSeverity": "not present",
+      "disposition": "Retired: no current high/critical finding. Original audit did not contain this entry; historical advisory identity is not claimed.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "linkify-it",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/linkify-it",
+          "version": "5.0.1",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/linkify-it",
+          "version": "5.0.2",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/markdown-it",
+          "version": "14.2.0",
+          "requested": "^5.0.1"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-v245-v573-v5vm"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "nanoid",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "3.3.11",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/nanoid",
+          "version": "3.3.20",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.14",
+          "requested": "^3.3.11"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+        "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+        "https://github.com/advisories/GHSA-xwg4-73v4-xw9w"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "postcss",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.14",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/postcss",
+          "version": "8.5.34",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/vite",
+          "version": "6.4.2",
+          "requested": "^8.5.3"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+        "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "tmp",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/tmp",
+          "version": "0.2.5",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/tmp",
+          "version": "0.2.7",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/@vscode/vsce",
+          "version": "3.9.2",
+          "requested": "^0.2.3"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-ph9p-34f9-6g65"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "undici",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/undici",
+          "version": "7.25.0",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/undici",
+          "version": "7.30.5",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/cheerio",
+          "version": "1.1.2",
+          "requested": "^7.12.0"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-2gqq-gqf2-x968",
+        "https://github.com/advisories/GHSA-2jfj-6hjv-fm6j",
+        "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+        "https://github.com/advisories/GHSA-35p6-xmwp-9g52",
+        "https://github.com/advisories/GHSA-3xpg-4rpp-hhhm",
+        "https://github.com/advisories/GHSA-4cwx-7wf7-3272",
+        "https://github.com/advisories/GHSA-4qv8-2p9j-2685",
+        "https://github.com/advisories/GHSA-4w7w-5xrc-9h26",
+        "https://github.com/advisories/GHSA-55wc-3pg8-jfw6",
+        "https://github.com/advisories/GHSA-8436-99hf-9mmv",
+        "https://github.com/advisories/GHSA-8xcm-r25x-g524",
+        "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
+        "https://github.com/advisories/GHSA-f72v-6w45-q472",
+        "https://github.com/advisories/GHSA-g8m3-5g58-fq7m",
+        "https://github.com/advisories/GHSA-hm92-r4w5-c3mj",
+        "https://github.com/advisories/GHSA-jr45-8vmc-qm54",
+        "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5",
+        "https://github.com/advisories/GHSA-p88m-4jfj-68fv",
+        "https://github.com/advisories/GHSA-pmjh-fq2x-6v4x",
+        "https://github.com/advisories/GHSA-pr7r-676h-xcf6",
+        "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+        "https://github.com/advisories/GHSA-r53p-7pc4-xj5r",
+        "https://github.com/advisories/GHSA-rfgv-xxqx-mfg5",
+        "https://github.com/advisories/GHSA-rx4f-c7p8-82vq",
+        "https://github.com/advisories/GHSA-v3r7-h72x-cjcm",
+        "https://github.com/advisories/GHSA-vmh5-mc38-953g",
+        "https://github.com/advisories/GHSA-vxpw-j846-p89q",
+        "https://github.com/advisories/GHSA-w293-vg96-wgc3",
+        "https://github.com/advisories/GHSA-xjj6-f33q-929c"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    },
+    {
+      "package": "ws",
+      "ecosystem": "npm",
+      "formerExpiry": "2026-12-31",
+      "formerScope": "transitive-dev-tooling",
+      "oldPaths": [
+        {
+          "path": "node_modules/ws",
+          "version": "8.21.3",
+          "developmentOnly": true
+        }
+      ],
+      "currentPaths": [
+        {
+          "path": "node_modules/ws",
+          "version": "8.23.1",
+          "developmentOnly": true
+        }
+      ],
+      "oldParents": [
+        {
+          "path": "node_modules/jsdom",
+          "version": "26.1.0",
+          "requested": "^8.18.0"
+        }
+      ],
+      "advisories": [
+        "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+      ],
+      "originalAuditSeverity": "high",
+      "disposition": "Retired: compatible resolution clears high/critical findings; no renewal.",
+      "scopeCorrection": "Development tooling; package metadata and bundle inspection are separate evidence."
+    }
+  ]
+}
