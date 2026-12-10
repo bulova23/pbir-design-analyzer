@@ -8,7 +8,7 @@
 
 ## Next Recommended Step
 
-- Restore the approved bounded reviewer path, obtain a valid zero-BLOCKER review of the test-only diff, then decide whether to commit.
+- No active task; await user decision on any of the 5 surfaced ideas (fix-plan one-click fixes, click-to-target review, readiness-as-preflight-gate positioning, BYOK enrichment, governance differentiation) before scoping design work
 
 ## Active Session — 2026-08-21 post-v1 AccessibilityColorMath extraction
 
@@ -4163,7 +4163,7 @@
 
 ## Active Branch
 
-- Branch: `codex/ux-consolidation-remediation-0-2-2`
+- Branch: `main`
 
 ## Current Objective
 
@@ -4187,47 +4187,7 @@
 
 ## Validation Status
 
-- Phase 30 approval-gate document validation passed:
-  - `git diff --check`
-  - both JSON examples parse
-  - all 14 versioned contract names match between design and plan
-  - all 12 journal phases, including terminal pre-mutation aborted, match between design and plan
-  - private control-root ownership marker is specified and unrelated existing control directories fail closed
-  - no placeholders, superseded names, production Phase 30 files, preview-writer widening, or external execution authorization
-  - one Active Session heading remains
-- Phase 29 implementation validation passed:
-  - focused backend across deployable serializer, canonical IR, and preview regression: 54 passed, 0 failed, 0 skipped
-  - full backend: 617 passed, 0 failed, 0 skipped
-  - Jest: 105 suites passed, 527 tests passed
-  - TypeScript compilation: passed
-  - all nine emitted fixture documents conform to the pinned local Microsoft Draft 7 schemas
-  - architecture-review remediation covers complete mutable contract hashing, stale IR integrity, null nested request rejection, exact semantic coverage, runtime hierarchy checks, and exact fixture-byte hashes
-  - no root-level report.json, filesystem writer, provider, Skills, API, CLI, deployment, Desktop, or Analyzer automation surface was added
-- Phase 29 document-only audit validation passed:
-  - `git diff --check`
-  - no trailing whitespace, placeholders, superseded request-reference names, or superseded runtime-validation names in the spec or plan
-  - all 13 JSON examples parse
-  - semantic-model inventory sample is exactly 310 UTF-8 bytes and hashes to `bc4f58184e62028614f7867e3927c5591f1b55c0104b3f70a9d85ed4e9516d29`
-  - all six modern-grid-1280x720/v1 slots satisfy the specified bounds, margins, and gutters
-  - approval-state, contract-name, supported-visual, validation-terminology, and preview-regression consistency checks passed
-  - changed-file scope contains only the Phase 29 spec, plan, and repository memory records
-- Latest recorded Phase 28 validation passed:
-  - `dotnet test service-dotnet/tests/Tests.csproj -c Release`
-  - `cd vscode-extension && npm test`
-  - `cd vscode-extension && npm run compile`
-- Current repo-contract break/fix validation passed:
-  - `dotnet test service-dotnet/tests/Tests.csproj -c Release`
-  - `cd vscode-extension && npm test`
-  - `cd vscode-extension && npm run compile`
-  - `cd vscode-extension && npm run build`
-- Shared repo-contract validation passed after this current-focus contract repair from Consulting-AI-Memory:
-  - `python3 scripts/validate_repo_contract.py --repo Consulting-AI-Memory --repo awesome-copilot --repo pbir-design-analyzer`
-- Phase-documentation audit found no `docs/memory/phase*.md`, no `docs/memory/phases/` content, and no `source_refs` in this repo; local phase-documentation namespacing validation is not needed until the repo starts storing shared memory phase docs.
-- Rayfin Fabricator research validation:
-  - reviewed public repository commit `4d4609797a92515c5815877ab8675387f997f4de`
-  - external JavaScript type-check passed
-  - external Vitest run was inconclusive under Node 25 because the environment exposed a non-functional global `localStorage`
-  - no pbir-design-analyzer product code changed
+- N/A - research only, no production code touched
 
 ## Next Recommended Step
 
@@ -4266,21 +4226,9 @@
 
 ## Last Updated
 
-- Date: `2026-08-14`
-- By: `codex`
-# 2026-08-12 Phase 35D — pre-production provider certification
+- Date: `2026-12-08`
+- By: `close_session.py`
 
-- Active objective: implement additive Phase 35D certification contracts and offline evaluators on top of the uncommitted Phase 35C foundation.
-- Safety boundary: no provider execution, process/shell/HTTP/MCP/Skills/Desktop invocation, dynamic loading, publication, PBIR generation, or unrestricted credentials.
-- Planned seams: deterministic package identity, signed attestation verification, versioned certification profiles/evidence, lifecycle/record store, exact certification-to-activation binding, and bounded atomic audit/replay persistence.
-- Worktree rule: preserve all existing Phase 35C and unrelated dirty files; do not stage, commit, reset, clean, or restore.
-- Next step: add focused Phase 35D tests first, then implementation, docs, and validation.
-# Phase 42 — Report Mutation — Active Foundation
-
-- 2026-08-14: Added backend-only typed local PBIR import, deterministic mutation planning, and shared-IR execution. Supported now: page operations, visual operations, layout, and direct bindings. Formatting/theme/filter/navigation/slicer operations fail closed until the IR and serializer can preserve them losslessly.
-- The current serializer derives folder identities from IR identity inputs and has no imported identity override; exact untouched-artifact hash preservation is not yet proven.
-- Focused mutation tests: 3/3 passed. Full backend Release: 916 passed, 11 expected Windows skips. Core Release build: 0 warnings/errors. Extension/webview Jest: 494/494 and 68/68; extension build and TypeScript compilation passed; `git diff --check` passed.
-- Keep Phase 42 uncommitted and unstaged. Do not add RPC, VS Code, Windows, hosted execution, or provider-security changes.
 ## 2026-08-15 — Optimization Report authoring-RPC regression
 
 - Investigating a scoring regression introduced by commit `b31024ff`, which changed the PBIR Optimization Report from `model/pbir/scoreReport` to an `Import` + `Analyze` authoring-RPC sequence.
@@ -4288,6 +4236,18 @@
 - Completed repair: kept `pbir-authoring-rpc/v1` Analyze independent for explicit authoring workflows and restored Optimization Report scoring to the existing `model/pbir/scoreReport` analyzer route.
 - Regression coverage now proves the UI request shape, adapter missing-params boundary, and dispatcher Analyze-specific validation. Focused/full backend and extension tests, production build, VSIX packaging, and `git diff --check` passed.
 - Next: review the diff in the release branch; no additional authoring compatibility layer is needed.
+
+## 2026-12-08 — Security workflow investigation
+
+- Completed investigation and docs/superpowers/plans/2026-12-08-security-remediation-handoff.md; product code and controls unchanged.
+- Verified dependency audit, bundle exposure, NuGet graph and isolated policy bypasses.
+- Next recommended step: implement the handoff in an isolated worktree when authorized; prioritize fail-closed policy, runtime brace-expansion, critical tooling and December 31 exception retirement.
+
+## 2026-12-08 — Approved security fixes implemented separately
+
+- Local commit 126ed658 on fix/security-dependency-policy in ~/.worktrees/pbir-design-analyzer/fix-security-dependency-policy.
+- Local security/dependency, regression, five-target package and native macOS/VS Code probes passed; original checkout changes preserved.
+- Next: explicit integration/push approval, then hosted CodeQL/Security and Linux/Windows native acceptance. Baseline deadline unchanged.
 
 ## 2026-12-08 — Approved security remediation
 
@@ -4300,6 +4260,32 @@
 - Full local checks and native macOS/minimum/current VS Code probes passed; evidence in docs/security/2026-12-08-remediation-validation.json.
 - Next: obtain explicit push/PR authorization and require hosted Security/CodeQL and Linux/Windows acceptance. Baseline review deadline remains December 31.
 
+## 2026-12-08 — Security fixes merged into local main
+
+- Main fast-forwarded to 126ed658 at the user’s explicit request.
+- Post-merge security, full backend/extension/webview suites, lint, bundle and contract/docs checks passed; original local notes preserved.
+- Safety stash already restored and retained for backup; feature worktree retained. No push or publication.
+- Next: obtain separate push authorization for hosted CodeQL/security and Linux/Windows native validation.
+
+## 2026-12-08 — Security push and cleanup complete
+
+- Local and remote main both contain 126ed658; unchanged pre-push tests passed with the validated .NET 8 SDK.
+- Merged security branch and worktree removed at user request; only main worktree remains. Original notes, safety backup/stash and archived ledger preserved.
+- Hosted Security and CI are in progress. Next: inspect those results; do not treat local tests as hosted acceptance.
+
+## 2026-12-08 — .NET lifecycle follow-up
+
+- Verified Microsoft support policy: .NET 8 support ended November 10, 2026; .NET 10 LTS is supported through November 14, 2028.
+- Current projects still target net8.0/net8.0-windows; SDK pin is 8.0.428. Previous security repair preserved the existing target for validation and did not perform a framework migration.
+- Recommended next security maintenance: assess and migrate backend, SDK/CI, packaging/runtime checks and prerequisites to .NET 10 LTS, preserving protocol/scoring/execution contracts. Advice only; migration not yet authorized.
+- Source: https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
+
+## 2026-12-08 — .NET 10 migration implemented separately
+
+- User-approved migration locally committed as 9a0947e5 on chore/dotnet-10-lts under ~/.worktrees/pbir-design-analyzer/chore-dotnet-10-lts. Main remains 126ed658.
+- SDK10.0.405/runtime10.0.16, all maintained targets/CI/prerequisites updated; 97 focused tests,1067backend/11Windows skips,533extension,140webview and five-package/native macOS/VS Code probes passed; scoring unchanged.
+- Existing unsafe Windows containment harness was not activated; separate bounded repair documented. Normal Windows packaged acceptance stays active.
+- Next: explicit integration/push decision for hosted .NET10 acceptance; no publication or release version bump performed.
 ## 2026-12-08 — .NET 10 LTS migration approved
 
 - Implementing the user-approved migration on chore/dotnet-10-lts in an isolated worktree.
@@ -4311,3 +4297,9 @@
 - Full local suites, five packages, native macOS and VS Code1.93/1.149 probes passed; scoring fingerprint unchanged.
 - Existing dormant Windows containment harness is unsafe to activate; documented separate bounded repair, no containment proof claimed. Normal Windows packaged-backend acceptance stays active.
 - Next: authorize migration integration/push for exact-commit hosted Security/CodeQL/native gates; no publication yet.
+
+## 2026-12-08 — .NET 10 integration complete
+
+- User-authorized merge/push/cleanup complete; local and remote main match 9a0947e5. Migration branch/worktree removed, local notes preserved.
+- Merged-result and enabled pre-push backend/extension/webview checks passed, plus 97 focused security/packaging tests.
+- Next: inspect exact-commit hosted Security and CI results; unsafe pre-existing Windows containment suite remains deferred. No release publication.

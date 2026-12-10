@@ -2530,6 +2530,23 @@ skips, and the known unrelated Phase 35E timeout flake.
 - Focused coverage passed 2/2; `PbirScoringServiceTests` passed 142/142; `git diff --check` passed. Existing nullable warnings were emitted during build.
 - Required Kilo DeepSeek review returned `REVIEW_UNAVAILABLE` twice; the approved bounded Codex fallback wrapper was unavailable, so no commit is authorized and review remains the next gate.
 
+## 2026-12-08
+
+- pbir-design-analyzer: Read-only review of own VS Code extension vs Rayfin Fabricator; surfaced 5 next-evolution ideas, no code changed (`.agent-memory/sessions/2026-12-08-1430-claude-pbir-design-analyzer.md`)
+
+- 2026-12-08 Codex: investigated PR #8 security failure; delivered risk-ranked dependency/Node/expiry handoff with acceptance tests; confirmed policy false-pass probes and bundled brace-expansion; no product/control changes.
+
+- 2026-12-08 Codex: approved security fixes implemented and locally committed as 126ed658 in isolated branch; all high/critical findings and exceptions retired, controls hardened; local suites/native macOS/host probes passed; hosted checks await push approval.
+
 - 2026-12-08 Codex: implemented approved security remediation in isolated branch; high/critical npm and NuGet findings cleared, all 13 exceptions retired, fail-closed policy/runtime proof added; local suites and five-target/native macOS/VS Code probes passed; hosted checks pending push approval.
 
+- 2026-12-08 Codex: merged security commit 126ed658 into local main by fast-forward, preserved original local notes, and passed post-merge security/full regression/lint/contract checks; no push; backup and feature worktree retained.
+
+- 2026-12-08 Codex: pushed 126ed658 to main with pre-push controls enabled, verified remote SHA, removed merged security branch/worktree, and preserved local notes/backups; hosted Security/CI running.
+
+- 2026-12-08 Codex: verified .NET 8 is out of support and recommended a separately validated .NET 10 LTS migration; current targets unchanged and migration not yet authorized.
+
+- 2026-12-08 Codex: completed and locally committed approved .NET10 migration as 9a0947e5 in isolated branch; local suites/packages/host probes passed with unchanged scoring; dormant unsafe containment suite left inactive and documented; integration/hosted checks pending.
 - 2026-12-08 Codex: implemented approved .NET10 LTS migration in isolated branch; all local regression/security/package/native macOS/VS Code probes passed with unchanged scoring; review tightened lifecycle/deps checks and deferred pre-existing unsafe containment activation; integration/hosted checks pending.
+
+- 2026-12-08 Codex: .NET10 migration 9a0947e5 merged/pushed to main, remote verified; merged-result tests and enabled hooks passed; approved branch/worktree cleanup complete, original notes preserved; hosted results pending.
