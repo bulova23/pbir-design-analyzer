@@ -43,6 +43,6 @@ Earlier detail: `.agent-memory/archive/current-focus-20261223.md`. Do not read i
 
 ## Protected Main Push Recovery
 
-- Prepared local branch fix/main-push-memory-archive for the existing memory-only commit.
+- Pushed fix/main-push-memory-archive with the two existing memory-only commits and opened PR #9.
 - Archive preservation and diff whitespace checks passed.
-- Next: obtain approval to push the branch and open a PR, then inspect required hosted checks.
+- PR #9 has all five required hosted checks registered; next: inspect results and merge after explicit approval.
