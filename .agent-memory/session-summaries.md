@@ -2550,3 +2550,7 @@ skips, and the known unrelated Phase 35E timeout flake.
 - 2026-12-08 Codex: implemented approved .NET10 LTS migration in isolated branch; all local regression/security/package/native macOS/VS Code probes passed with unchanged scoring; review tightened lifecycle/deps checks and deferred pre-existing unsafe containment activation; integration/hosted checks pending.
 
 - 2026-12-08 Codex: .NET10 migration 9a0947e5 merged/pushed to main, remote verified; merged-result tests and enabled hooks passed; approved branch/worktree cleanup complete, original notes preserved; hosted results pending.
+
+- 2027-01-01: Codex verified protected-main rejection and prepared existing memory-only commit on a local feature branch; remote push/PR awaits explicit approval.
+
+- 2027-01-01: Pushed the two existing memory-only commits on fix/main-push-memory-archive and opened PR #9; all five required checks registered, no merge performed.
