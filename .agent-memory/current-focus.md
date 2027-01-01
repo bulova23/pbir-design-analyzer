@@ -40,3 +40,9 @@ Earlier detail: `.agent-memory/archive/current-focus-20261223.md`. Do not read i
 
 - Date: `2026-12-23`
 - By: Claude (shortened from the archived file; older next steps were not re-verified)
+
+## Protected Main Push Recovery
+
+- Prepared local branch fix/main-push-memory-archive for the existing memory-only commit.
+- Archive preservation and diff whitespace checks passed.
+- Next: obtain approval to push the branch and open a PR, then inspect required hosted checks.
